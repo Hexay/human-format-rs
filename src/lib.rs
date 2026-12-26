@@ -216,10 +216,8 @@ impl Formatter {
 
     fn parse_components(&self, value: &str) -> Result<(String, String), ParseError> {
         // Remove forced units if present
-        let value = value
-            .trim()
-            .trim_end_matches(&self.forced_units)
-            .to_string();
+        let value = value.trim();
+        let value = value.strip_suffix(&self.forced_units).unwrap_or(value);
 
         // Extract leading number (allow sign and decimal)
         let mut number = String::new();

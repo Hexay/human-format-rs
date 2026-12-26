@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - set cargo `rust-version` to `1.88`
 
+### Fixed
+
+- parsing removes the unit only once, so `5.00 mm` is 0.005 m instead of 5 m
+
 ## [1.2.1] - 2026-01-16
 
 ### Fixed

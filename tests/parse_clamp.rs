@@ -15,3 +15,14 @@ fn explicit_map_clamps_to_largest_multiplier() {
 
     assert_eq!(parsed, 1.0 * gyr);
 }
+
+#[test]
+fn unit_is_only_removed_once() {
+    let mut f = Formatter::new();
+    f.with_units("m");
+
+    assert_eq!(f.format(0.005), "5.00 mm");
+    assert_eq!(f.try_parse("5.00 mm").unwrap(), 0.005);
+    assert_eq!(f.try_parse("5.00 km").unwrap(), 5000.0);
+    assert_eq!(f.try_parse("5.00 m").unwrap(), 5.0);
+}
