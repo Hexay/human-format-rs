@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - set cargo `rust-version` to `1.88`
 
+### Fixed
+
+- `Scales::Time()` always uses the shortest of several names for the same unit, and formats 0 instead of panicking
+
 ## [1.2.1] - 2026-01-16
 
 ### Fixed

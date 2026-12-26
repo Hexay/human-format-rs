@@ -59,3 +59,25 @@ fn parse_or_clamp_uses_explicit_map_largest_for_time() {
     let gyr = 1.0e9 * year_secs;
     assert_eq!(parsed, 2.0 * gyr);
 }
+
+#[test]
+fn units_with_the_same_length_use_the_shortest_name() {
+    let mut f = Formatter::new();
+    f.with_scales(Scales::Time());
+
+    let year_secs = 365.2425 * 86400.0;
+    for _ in 0..20 {
+        assert_eq!(f.format(40.0 * 86400.0), "1.31 mo");
+        assert_eq!(f.format(2.0 * year_secs), "2.00 y");
+        assert_eq!(f.format(20.0 * year_secs), "2.00 dec");
+        assert_eq!(f.format(200.0 * year_secs), "2.00 c");
+        assert_eq!(f.format(2000.0 * year_secs), "2.00 kyr");
+    }
+}
+
+#[test]
+fn zero_is_formatted_in_seconds() {
+    let mut f = Formatter::new();
+    f.with_scales(Scales::Time());
+    assert_eq!(f.format(0.0), "0.00 s");
+}

@@ -538,7 +538,21 @@ impl Scales {
             // Build vector of (suffix, multiplier) and sort descending by multiplier
             let mut entries: Vec<(String, f64)> =
                 map.iter().map(|(k, v)| (k.clone(), *v)).collect();
-            entries.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+            // Units like "mo" and "month" have the same multiplier: prefer the shortest
+            entries.sort_by(|a, b| {
+                b.1.total_cmp(&a.1)
+                    .then_with(|| a.0.len().cmp(&b.0.len()))
+                    .then_with(|| a.0.cmp(&b.0))
+            });
+
+            if value == 0.0 {
+                if let Some((suf, _)) = entries.iter().find(|(_, mult)| *mult == 1.0) {
+                    return ScaledValue {
+                        value,
+                        suffix: suf.clone(),
+                    };
+                }
+            }
 
             if value > 0.0 {
                 for (suf, mult) in entries.iter() {
